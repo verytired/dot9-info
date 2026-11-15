@@ -7,9 +7,21 @@ import { discography } from "../data/discography.js";
 import { members } from "../data/members.js";
 import { mixes } from "../data/mixes.js";
 const [featured, ...restReleases] = discography;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "MusicGroup",
+  name: "dot nine",
+  url: "https://dot9.info/",
+  image: "https://dot9.info/logo.png",
+  description: "d0d1e と ryu による DJ デュオ。2011 年結成。",
+  foundingDate: "2011",
+  genre: ["Techno", "House", "Balearic"],
+  member: members.map((m) => ({ "@type": "Person", name: m.name, sameAs: m.links.map((l) => l.href) })),
+  sameAs: ["https://dotnine.bandcamp.com", "https://soundcloud.com/dot_nine", "https://www.mixcloud.com/dotnine/", "https://x.com/dotnine_jp"],
+};
 const news = (await getCollection("info")).sort((a, b) => b.data.date - a.data.date).slice(0, 5);
 ---
-<Base>
+<Base jsonLd={jsonLd}>
   <section class="hero">
     <p class="strap">DJ duo from Tokyo — d0d1e &amp; ryu</p>
     <img src="/logo.png" alt="dot nine" width="1000" height="1000" class="logo" />

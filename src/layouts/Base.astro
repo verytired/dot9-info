@@ -1,5 +1,6 @@
 ---
-const { title, description = "d0d1e と ryu による DJ デュオ dot nine のオフィシャルサイト" } = Astro.props;
+const { title, description = "d0d1e と ryu による DJ デュオ dot nine のオフィシャルサイト", image = "/logo.png", jsonLd } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/([^/])$/, "$1/"), Astro.site);
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const nav = [
   { href: "/#about", label: "About" },
@@ -17,7 +18,11 @@ const nav = [
     <meta name="description" content={description} />
     <meta property="og:title" content={title ?? "dot nine"} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL("/logo.png", Astro.site)} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={jsonLd?.["@type"] === "MusicEvent" ? "article" : "website"} />
+    <link rel="canonical" href={canonical} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <meta name="twitter:card" content="summary" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

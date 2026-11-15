@@ -9,8 +9,25 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const d = post.data.date;
+
+// 記事フォルダのフライヤー / ジャケットを共有画像に使う
+const images = import.meta.glob("/content/blog/*/{flyer,cover,image}.{jpg,png,gif}", { eager: true, import: "default" });
+const imageKey = Object.keys(images).find((k) => k.split("/")[3] === post.id);
+const image = imageKey ? images[imageKey].src : undefined;
+
+// イベント記事（description が「日付 パーティー名 @ 会場」）は MusicEvent として構造化データを出す
+const [, eventName, venue] = post.data.description?.match(/^\d{4}\/\d{2}\/\d{2} (.+) @ (.+)$/) ?? [];
+const jsonLd = post.data.category === "イベント情報" && eventName ? {
+  "@context": "https://schema.org",
+  "@type": "MusicEvent",
+  name: eventName,
+  startDate: d.toISOString().slice(0, 10),
+  location: { "@type": "Place", name: venue },
+  performer: (post.data.who ?? []).map((name) => ({ "@type": name === "dot nine" ? "MusicGroup" : "Person", name })),
+  image: image ? new URL(image, Astro.site).href : undefined,
+} : undefined;
 ---
-<Base title={post.data.title} description={post.data.description}>
+<Base title={post.data.title} description={post.data.description} image={image} jsonLd={jsonLd}>
   <article class="post">
     <p class="eyebrow"><a href="/info">Information</a> · {post.data.category}</p>
     {post.data.who && <p class="who">{post.data.who.map((w) => <span>{w}</span>)}</p>}

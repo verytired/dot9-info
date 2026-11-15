@@ -1,0 +1,14 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Not Found" description="お探しのページは見つかりませんでした。">
+  <p class="eyebrow">404</p>
+  <h1 class="page-title">not found</h1>
+  <p class="msg">お探しのページは見つかりませんでした。旧サイトのカテゴリ・タグ一覧は Info にまとめています。</p>
+  <p class="links"><a href="/">Top →</a><a href="/info">Info →</a><a href="/discography">Discography →</a></p>
+</Base>
+
+<style>
+  .msg { font-family: var(--font-ja); }
+  .links { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 32px; font-weight: 700; }
+</style>
