@@ -16,4 +16,4 @@ at MEIMEI Shimokitazawa
 
 ¥1000 + 1 Drink
 
-![flyer](./flyer.png)
+![flyer](./flyer.jpg)

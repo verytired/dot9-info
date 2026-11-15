@@ -17,4 +17,6 @@ Food: Numatch
 
 Entrance ¥500
 
-![flyer](./flyer.png)
+![flyer](./flyer.jpg)
+
+Flyer design: ryu

@@ -17,3 +17,5 @@ at Cafe & Bar Extrawelt（神田）
 Door ¥1000 / 1 Drink
 
 ![kurve* flyer](./flyer.jpg)
+
+Flyer design: ryu

@@ -16,4 +16,4 @@ at cafe&bar Extrawelt（神田）
 
 ¥1000 / 1 Drink
 
-![flyer](./flyer.png)
+![flyer](./flyer.jpg)

@@ -18,3 +18,5 @@ at [ARENA下北沢](http://twitter.com/arena_1111)
 No Charge (please 1 order)
 
 ![flyer](./image.jpg)
+
+Flyer design: ryu

@@ -16,4 +16,6 @@ at ARENA下北沢
 
 Charge Free
 
-![flyer](./flyer.png)
+![flyer](./flyer.jpg)
+
+Flyer design: ryu

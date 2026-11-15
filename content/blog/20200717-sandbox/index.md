@@ -20,3 +20,5 @@ No Charge (please 1 order)
 [https://www.residentadvisor.net/events/1410950](https://www.residentadvisor.net/events/1410950)
 
 ![flyer](./flyer.gif)
+
+Flyer design: ryu

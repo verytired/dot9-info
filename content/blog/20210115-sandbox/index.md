@@ -23,3 +23,5 @@ https://www.residentadvisor.net/events/1432628
 
 ![flyer](./flyer.jpg)
 
+Flyer design: ryu
+

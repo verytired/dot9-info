@@ -14,4 +14,4 @@ at Cycad taproom（要町）
 
 **DJ: d0d1e, ANNO**
 
-![flyer](./flyer.png)
+![flyer](./flyer.jpg)

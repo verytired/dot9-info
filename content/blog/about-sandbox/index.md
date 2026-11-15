@@ -8,6 +8,8 @@ tags: ["infomation"]
 
 ![flyer](./sandbox.png)
 
+Flyer design: ryu
+
 text by d0d1e
 
 (このテキストは2019年12月に公開した、パーティ「Sandbox」についての説明テキストを加筆したものです。)
