@@ -13,6 +13,7 @@ const d = post.data.date;
 <Base title={post.data.title} description={post.data.description}>
   <article class="post">
     <p class="eyebrow"><a href="/info">Information</a> · {post.data.category}</p>
+    {post.data.who && <p class="who">{post.data.who.map((w) => <span>{w}</span>)}</p>}
     <h1>{post.data.title}</h1>
     <time datetime={d.toISOString()}>{d.toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo" })}</time>
     <div class="prose"><Content /></div>
@@ -22,6 +23,8 @@ const d = post.data.date;
 <style>
   .post { max-width: 720px; margin: 0 auto; padding-top: 72px; }
   h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.25; font-family: var(--font-en), var(--font-ja); }
+  .who { display: flex; gap: 6px; margin: 0 0 12px; }
+  .who span { padding: 1px 8px; background: var(--glow); color: var(--bg); font-size: 0.8rem; font-weight: 800; }
   time { color: var(--muted); font-size: 0.85rem; }
   .prose { margin-top: 40px; font-family: var(--font-ja); line-height: 2; overflow-wrap: anywhere; }
   .prose :global(h2) { margin: 48px 0 16px; font-size: 1.4rem; }

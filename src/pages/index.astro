@@ -133,5 +133,10 @@ const news = (await getCollection("info")).sort((a, b) => b.data.date - a.data.d
   @media (max-width: 720px) {
     .releases { grid-template-columns: 1fr; }
     .featured { grid-template-columns: 112px 1fr; gap: 16px; }
+    .featured h3 { font-size: 1.25rem; }
+    /* メンバー行：名前の下にリンクを並べる */
+    .member { display: block; }
+    .member .name { display: table; margin-bottom: 10px; }
+    .member .more { display: inline-block; margin: 0 14px 0 0; }
   }
 </style>

@@ -6,7 +6,8 @@ import { z } from "astro/zod";
 const info = defineCollection({
   loader: glob({ base: "./content/blog", pattern: "*/index.md", generateId: ({ entry }) => entry.split("/")[0] }),
   schema: z.object({
-    title: z.string(),
+    // 旧記事の「【DJ】」は who タグと重なるので表示では外す
+    title: z.string().transform((t) => t.replace(/^【DJ】\s*/, "")),
     date: z.coerce.date(),
     description: z.string().optional(),
     category: z.string(),

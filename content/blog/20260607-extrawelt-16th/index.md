@@ -12,6 +12,6 @@ at cafe&bar Extrawelt（神田）
 
 2026.06.07 (Sun) 15:00-
 
-**d0d1e、ryu が kurve* のクルーとして DJ**
+**d0d1e、ryu が kurve\* のクルーとして DJ**
 
 ![flyer](./flyer.jpg)
