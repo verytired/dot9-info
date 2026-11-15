@@ -1,0 +1,136 @@
+---
+const { title, description = "d0d1e と ryu による DJ デュオ dot nine のオフィシャルサイト" } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const nav = [
+  { href: "/#about", label: "About" },
+  { href: "/discography", label: "Discography" },
+  { href: "/#mixes", label: "Mixes" },
+  { href: "/info", label: "Info" },
+];
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} | dot nine` : "dot nine"}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title ?? "dot nine"} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL("/logo.jpg", Astro.site)} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="/" class="brand" aria-label="dot nine トップ">dot nine</a>
+      <nav>
+        {nav.map((n) => (
+          <a href={n.href} aria-current={path === n.href ? "page" : undefined}>{n.label}</a>
+        ))}
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer">
+      <ul class="links">
+        <li><a href="https://soundcloud.com/dot_nine">SoundCloud</a></li>
+        <li><a href="https://dotnine.bandcamp.com">Bandcamp</a></li>
+        <li><a href="https://x.com/dotnine_jp">X</a></li>
+      </ul>
+      <p>&copy; dot nine</p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #070303;
+    --surface: #140b08;
+    --line: #2e1a12;
+    --text: #f3e7d8;
+    --muted: #a8917e;
+    --red: #d8301f;
+    --orange: #f39a1e;
+    --pale: #fde8a6;
+    --brown: #8b4b20;
+    --glow: linear-gradient(180deg, var(--red) 0%, var(--orange) 35%, var(--pale) 52%, var(--brown) 100%);
+    --font-en: "Space Grotesk", system-ui, sans-serif;
+    --font-ja: "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-en), var(--font-ja);
+    line-height: 1.8;
+    min-height: 100vh;
+    overflow-x: clip;
+    display: flex;
+    flex-direction: column;
+  }
+  main { flex: 1; width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px 96px; }
+  a { color: var(--orange); text-decoration: none; }
+  a:hover { color: var(--pale); }
+  a:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+  img { max-width: 100%; height: auto; display: block; }
+
+  .site-header {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 16px 24px;
+    background: rgb(7 3 3 / 0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    font-weight: 700; font-size: 1.15rem; letter-spacing: 0.08em; text-transform: lowercase;
+    background: var(--glow); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .site-header nav { display: flex; gap: 24px; }
+  .site-header nav a {
+    color: var(--muted); font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .site-header nav a:hover, .site-header nav a[aria-current="page"] { color: var(--text); }
+  .site-header nav a[aria-current="page"] { border-bottom: 2px solid var(--orange); }
+
+  .page-title {
+    margin: 72px 0 40px;
+    font-size: clamp(2.4rem, 7vw, 4.5rem); line-height: 1; letter-spacing: -0.02em;
+    background: var(--glow); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  .section { padding-top: 112px; }
+  .section-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 40px; }
+  .section-head .num { color: var(--orange); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+  .section-head h2 {
+    margin: 0; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1; letter-spacing: -0.02em;
+  }
+  .eyebrow {
+    margin: 0 0 8px; color: var(--muted); font-size: 0.75rem; letter-spacing: 0.24em; text-transform: uppercase;
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding: 32px 24px; color: var(--muted); font-size: 0.8rem; text-align: center;
+  }
+  .site-footer .links { list-style: none; margin: 0 0 8px; padding: 0; display: flex; justify-content: center; gap: 24px; }
+  .site-footer p { margin: 0; }
+
+  @media (max-width: 560px) {
+    main { padding: 0 16px 72px; }
+    .site-header { padding: 14px 16px; }
+    .site-header nav { gap: 14px; }
+    .site-header nav a { font-size: 0.7rem; letter-spacing: 0.08em; }
+    .section { padding-top: 80px; }
+    .page-title { margin: 48px 0 28px; }
+  }
+</style>

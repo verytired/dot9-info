@@ -1,0 +1,16 @@
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
+
+// 旧 Gatsby の記事をそのまま読む。id = フォルダ名（旧 URL と同じ）
+const info = defineCollection({
+  loader: glob({ base: "./content/blog", pattern: "*/index.md", generateId: ({ entry }) => entry.split("/")[0] }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    description: z.string().optional(),
+    category: z.string(),
+  }),
+});
+
+export const collections = { info };

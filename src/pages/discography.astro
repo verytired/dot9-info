@@ -1,0 +1,77 @@
+---
+import Base from "../layouts/Base.astro";
+import { discography } from "../data/discography.js";
+---
+<Base title="Discography" description="dot nine のリリース一覧">
+  <p class="eyebrow">Discography</p>
+  <h1 class="page-title">Releases</h1>
+
+  <ul class="releases">
+    {discography.map((r) => (
+      <li>
+        <a href={r.link.href} class="release">
+          <div class="sleeve-wrap">
+            <span class="vinyl" aria-hidden="true"></span>
+            {r.cover ? (
+              <img src={r.cover} alt={`${r.title} ジャケット`} width="700" height="700" class="sleeve" loading="lazy" />
+            ) : (
+              <div class="sleeve text-sleeve" aria-hidden="true">
+                <span>{r.artist}</span>
+                <strong>{r.title}</strong>
+              </div>
+            )}
+          </div>
+          <p class="meta">{r.year} · {r.kind}</p>
+          <h2>{r.title}</h2>
+          <p class="artist">{r.artist}{r.note && <span> — {r.note}</span>}</p>
+          <span class="store">{r.link.label} ↗</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  .releases {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 48px 32px;
+  }
+  .release { display: block; color: var(--text); }
+  .release:hover { color: var(--text); }
+  .sleeve-wrap { position: relative; aspect-ratio: 1; margin-bottom: 16px; }
+  .sleeve {
+    position: relative; width: 100%; height: 100%; object-fit: cover;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.6);
+  }
+  .text-sleeve {
+    display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; padding: 20px;
+    background: var(--glow);
+    color: var(--bg);
+  }
+  .text-sleeve span { font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; }
+  .text-sleeve strong { font-size: 1.4rem; line-height: 1.15; }
+  /* ホバーで盤がスリーブから出てくる */
+  .vinyl {
+    position: absolute; inset: 4%; border-radius: 50%;
+    background:
+      radial-gradient(circle, var(--orange) 0 14%, #111 15% 17%, transparent 18%),
+      conic-gradient(from 30deg, transparent 0 10%, rgb(255 255 255 / 0.18) 14%, transparent 18% 60%, rgb(255 255 255 / 0.12) 64%, transparent 68%),
+      repeating-radial-gradient(circle, #2b2522 0 2px, #161210 2px 4px);
+    box-shadow: 0 0 0 1px #3a2a22;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .release:hover .sleeve-wrap, .release:focus-visible .sleeve-wrap { z-index: 1; }
+  .release:hover .vinyl, .release:focus-visible .vinyl { transform: translateX(32%) rotate(90deg); }
+  .meta { margin: 0; color: var(--muted); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; }
+  .release h2 { margin: 4px 0 2px; font-size: 1.15rem; line-height: 1.35; }
+  .artist { margin: 0 0 8px; color: var(--muted); font-family: var(--font-ja); font-size: 0.9rem; }
+  .store { color: var(--orange); font-size: 0.8rem; letter-spacing: 0.08em; }
+  @media (max-width: 560px) {
+    .releases { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
+    .release:hover .vinyl { transform: translateX(18%) rotate(90deg); }
+    .release h2 { font-size: 1rem; }
+    .text-sleeve { padding: 12px; }
+    .text-sleeve strong { font-size: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .vinyl { transition: none; } }
+</style>

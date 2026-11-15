@@ -1,0 +1,11 @@
+---
+import Base from "../../layouts/Base.astro";
+import InfoList from "../../components/InfoList.astro";
+import { getCollection } from "astro:content";
+const posts = (await getCollection("info")).sort((a, b) => b.data.date - a.data.date);
+---
+<Base title="Information" description="dot nine のお知らせ・イベント情報・DJ チャート">
+  <p class="eyebrow">Information</p>
+  <h1 class="page-title">News</h1>
+  <InfoList posts={posts} />
+</Base>

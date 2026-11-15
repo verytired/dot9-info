@@ -1,0 +1,148 @@
+---
+import Base from "../layouts/Base.astro";
+import MixList from "../components/MixList.astro";
+import InfoList from "../components/InfoList.astro";
+import { getCollection } from "astro:content";
+import { discography } from "../data/discography.js";
+import { members } from "../data/members.js";
+import { mixes } from "../data/mixes.js";
+const [featured, ...restReleases] = discography;
+const news = (await getCollection("info")).sort((a, b) => b.data.date - a.data.date).slice(0, 5);
+---
+<Base>
+  <section class="hero">
+    <div class="aura" aria-hidden="true"></div>
+    <img src="/logo.jpg" alt="dot nine" width="1000" height="1000" class="logo" />
+    <p class="tagline">ここではないどこかへ</p>
+    <p class="sub">DJ duo — d0d1e &amp; ryu · Tokyo</p>
+  </section>
+
+  <section id="about" class="section">
+    <header class="section-head"><span class="num">01</span><h2>About</h2></header>
+    <div class="about">
+      <p class="lead">d0d1e と ryu による DJ デュオ。</p>
+      <p>
+        00年代初頭に同じパーティのクルーとして活動したのち、2011年に結成。Kraut Rock や Chicago House
+        を共通のバックボーンに持ち、Techno や Balearic などお互いに異なる音楽性を Digger 精神と探究心で
+        Mix &amp; Update。サイケデリックとグルーヴを両立させた「ここではないどこかへ」誘う世界観をつくりあげることをモットーに、日々研鑽している。
+      </p>
+      <ul class="members">
+        <li class="member member-dotnine">
+          <span class="name">dot nine</span>
+          <a href="https://dotnine.bandcamp.com" class="more">Bandcamp ↗</a>
+          <a href="https://soundcloud.com/dot_nine" class="more">SoundCloud ↗</a>
+          <a href="https://www.mixcloud.com/dotnine/" class="more">Mixcloud ↗</a>
+          <a href="https://x.com/dotnine_jp" class="more">X ↗</a>
+        </li>
+        {members.map((m) => (
+          <li class={`member member-${m.id}`}>
+            <span class="name">{m.name}</span>
+            {m.links.map((l) => <a href={l.href} class="more">{l.label} ↗</a>)}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="releases" class="section">
+    <header class="section-head"><span class="num">02</span><h2>Releases</h2></header>
+    <div class="releases">
+      <a href={featured.link.href} class="featured">
+        {featured.cover
+          ? <img src={featured.cover} alt={`${featured.title} ジャケット`} width="700" height="700" />
+          : <div class="text-sleeve" aria-hidden="true">{featured.kind}</div>}
+        <div>
+          <p class="eyebrow">Latest · {featured.year} · {featured.artist}</p>
+          <h3>{featured.title}</h3>
+          {featured.note && <p class="note">{featured.note}</p>}
+          <span class="more">{featured.link.label} ↗</span>
+        </div>
+      </a>
+      <ul class="release-list">
+        {restReleases.map((r) => (
+          <li>
+            <a href={r.link.href}>
+              <span class="year">{r.year}</span>
+              <span>{r.artist} — {r.title}</span>
+            </a>
+          </li>
+        ))}
+        <li><a href="/discography" class="all">All releases →</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="mixes" class="section">
+    <header class="section-head"><span class="num">03</span><h2>Mixes</h2></header>
+    <MixList mixes={mixes} />
+  </section>
+
+  <section id="info" class="section">
+    <header class="section-head"><span class="num">04</span><h2>Information</h2></header>
+    <InfoList posts={news} />
+    <p class="all-info"><a href="/info">All information →</a></p>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; display: grid; justify-items: center; padding: 24px 0 48px; overflow: hidden; }
+  .aura {
+    position: absolute; inset: 10% 10% 20%;
+    background: radial-gradient(closest-side, rgb(243 154 30 / 0.35), rgb(216 48 31 / 0.15) 60%, transparent);
+    filter: blur(40px);
+    animation: pulse 8s ease-in-out infinite;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.12; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .logo { position: relative; width: min(760px, 100%); margin: -8% 0 -14%; mix-blend-mode: lighten; }
+  .tagline {
+    position: relative; margin: 0;
+    font-family: var(--font-ja); font-weight: 700; font-size: clamp(1.1rem, 3vw, 1.6rem); letter-spacing: 0.3em;
+  }
+  .sub { position: relative; margin: 4px 0 0; color: var(--muted); font-size: 0.8rem; letter-spacing: 0.24em; text-transform: uppercase; }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; filter: blur(40px) hue-rotate(0deg); }
+    50% { transform: scale(1.12); opacity: 1; filter: blur(48px) hue-rotate(-20deg); }
+  }
+
+  h3 { margin: 0 0 12px; font-size: 1.8rem; line-height: 1.2; }
+  .more { color: var(--orange); font-size: 0.85rem; letter-spacing: 0.08em; }
+
+  .about { max-width: 760px; font-family: var(--font-ja); }
+  .about .lead { margin-top: 0; font-size: clamp(1.3rem, 3vw, 1.8rem); font-weight: 700; }
+  .about p { line-height: 2.1; }
+
+  .members { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .member { display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .member .name { font-family: var(--font-en); font-size: 1.8rem; font-weight: 700; line-height: 1; min-width: 5ch; }
+  .member-d0d1e .name { color: var(--orange); }
+  .member-ryu .name { color: var(--pale); }
+  .member-dotnine .name { background: var(--glow); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .member .name { flex: 1; }
+
+  .releases { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .featured { display: grid; grid-template-columns: 160px 1fr; gap: 24px; align-items: center; color: var(--text); }
+  .featured:hover { color: var(--text); }
+  .featured img, .text-sleeve { box-shadow: 0 12px 32px rgb(0 0 0 / 0.6); }
+  .text-sleeve {
+    aspect-ratio: 1; display: flex; align-items: flex-end; padding: 12px;
+    background: var(--glow); color: var(--bg); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .note { margin: 0 0 12px; color: var(--muted); font-family: var(--font-ja); font-size: 0.85rem; }
+  .release-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .release-list a { display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--text); font-size: 0.95rem; }
+  .release-list a:hover { color: var(--orange); }
+  .all-info { margin: 20px 0 0; font-size: 0.9rem; }
+  .year { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .release-list .all { color: var(--orange); border-bottom: 0; }
+
+  @media (max-width: 720px) {
+    .releases { grid-template-columns: 1fr; }
+    .featured { grid-template-columns: 112px 1fr; gap: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .aura { animation: none; }
+  }
+</style>

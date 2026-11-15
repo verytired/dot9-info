@@ -1,0 +1,34 @@
+---
+import Base from "../layouts/Base.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("info");
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data.date;
+---
+<Base title={post.data.title} description={post.data.description}>
+  <article class="post">
+    <p class="eyebrow"><a href="/info">Information</a> · {post.data.category}</p>
+    <h1>{post.data.title}</h1>
+    <time datetime={d.toISOString()}>{d.toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo" })}</time>
+    <div class="prose"><Content /></div>
+  </article>
+</Base>
+
+<style>
+  .post { max-width: 720px; margin: 0 auto; padding-top: 72px; }
+  h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.25; font-family: var(--font-en), var(--font-ja); }
+  time { color: var(--muted); font-size: 0.85rem; }
+  .prose { margin-top: 40px; font-family: var(--font-ja); line-height: 2; overflow-wrap: anywhere; }
+  .prose :global(h2) { margin: 48px 0 16px; font-size: 1.4rem; }
+  .prose :global(h3) { margin: 32px 0 12px; font-size: 1.1rem; }
+  .prose :global(img) { margin: 24px 0; border-radius: 4px; }
+  .prose :global(iframe) { width: 100%; max-width: 100%; border: 0; margin: 16px 0; }
+  .prose :global(iframe[src*="youtube"]) { height: auto; aspect-ratio: 16 / 9; }
+  .prose :global(hr) { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+  .prose :global(ul) { padding-left: 1.2em; }
+</style>
