@@ -4,6 +4,7 @@ date: "2020-09-10T01:00:00.284Z"
 description: "Podcast第二弾をアップしました"
 category: 更新情報
 tags: ["infomation"]
+who: [ryu]
 ---
 
 Podcast第二弾をアップしました。

@@ -1,9 +1,10 @@
 ---
 title: 【DJ】2021/01/15 Sandbox
-date: "2021-01-15T16:00:00.000Z"
+date: "2021-01-15T12:00:00.000+09:00"
 description: 次回のSandboxのインフォメーションです。
 category: イベント情報
 tags: ["event-info"]
+who: [d0d1e]
 ---
 
 Next Sandbox

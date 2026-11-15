@@ -54,10 +54,10 @@ import { discography } from "../data/discography.js";
   .vinyl {
     position: absolute; inset: 4%; border-radius: 50%;
     background:
-      radial-gradient(circle, var(--orange) 0 14%, #111 15% 17%, transparent 18%),
+      radial-gradient(circle, var(--pink) 0 14%, #000 15% 17%, transparent 18%),
       conic-gradient(from 30deg, transparent 0 10%, rgb(255 255 255 / 0.18) 14%, transparent 18% 60%, rgb(255 255 255 / 0.12) 64%, transparent 68%),
-      repeating-radial-gradient(circle, #2b2522 0 2px, #161210 2px 4px);
-    box-shadow: 0 0 0 1px #3a2a22;
+      repeating-radial-gradient(circle, rgb(255 61 154 / 0.35) 0 1px, #000 1px 4px);
+    box-shadow: 0 0 0 2px var(--pink);
     transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .release:hover .sleeve-wrap, .release:focus-visible .sleeve-wrap { z-index: 1; }

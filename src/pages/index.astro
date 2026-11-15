@@ -11,10 +11,9 @@ const news = (await getCollection("info")).sort((a, b) => b.data.date - a.data.d
 ---
 <Base>
   <section class="hero">
-    <div class="aura" aria-hidden="true"></div>
-    <img src="/logo.jpg" alt="dot nine" width="1000" height="1000" class="logo" />
+    <p class="strap">DJ duo from Tokyo — d0d1e &amp; ryu</p>
+    <img src="/logo.png" alt="dot nine" width="1000" height="1000" class="logo" />
     <p class="tagline">ここではないどこかへ</p>
-    <p class="sub">DJ duo — d0d1e &amp; ryu · Tokyo</p>
   </section>
 
   <section id="about" class="section">
@@ -85,26 +84,16 @@ const news = (await getCollection("info")).sort((a, b) => b.data.date - a.data.d
 </Base>
 
 <style>
-  .hero { position: relative; display: grid; justify-items: center; padding: 24px 0 48px; overflow: hidden; }
-  .aura {
-    position: absolute; inset: 10% 10% 20%;
-    background: radial-gradient(closest-side, rgb(243 154 30 / 0.35), rgb(216 48 31 / 0.15) 60%, transparent);
-    filter: blur(40px);
-    animation: pulse 8s ease-in-out infinite;
+  .hero { display: grid; justify-items: center; padding: 40px 0 24px; }
+  .strap, .tagline { position: relative; z-index: 1; }
+  .strap {
+    margin: 0; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.02em;
+    border-bottom: 3px solid var(--pink); padding-bottom: 2px;
   }
-  .hero::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.12; mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  .logo { position: relative; width: min(760px, 100%); margin: -8% 0 -14%; mix-blend-mode: lighten; }
+  .logo { width: min(720px, 100%); margin: -6% 0 -12%; mix-blend-mode: lighten; /* jpg の黒地を消す */ }
   .tagline {
-    position: relative; margin: 0;
-    font-family: var(--font-ja); font-weight: 700; font-size: clamp(1.1rem, 3vw, 1.6rem); letter-spacing: 0.3em;
-  }
-  .sub { position: relative; margin: 4px 0 0; color: var(--muted); font-size: 0.8rem; letter-spacing: 0.24em; text-transform: uppercase; }
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); opacity: 0.8; filter: blur(40px) hue-rotate(0deg); }
-    50% { transform: scale(1.12); opacity: 1; filter: blur(48px) hue-rotate(-20deg); }
+    margin: 0; padding: 6px 18px; background: var(--glow); color: var(--bg); transform: rotate(-2deg);
+    font-family: var(--font-ja); font-weight: 700; font-size: clamp(1.1rem, 3vw, 1.6rem); letter-spacing: 0.2em;
   }
 
   h3 { margin: 0 0 12px; font-size: 1.8rem; line-height: 1.2; }
@@ -116,11 +105,14 @@ const news = (await getCollection("info")).sort((a, b) => b.data.date - a.data.d
 
   .members { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--line); }
   .member { display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap; padding: 18px 0; border-bottom: 1px solid var(--line); }
-  .member .name { font-family: var(--font-en); font-size: 1.8rem; font-weight: 700; line-height: 1; min-width: 5ch; }
-  .member-d0d1e .name { color: var(--orange); }
-  .member-ryu .name { color: var(--pale); }
-  .member-dotnine .name { background: var(--glow); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .member .name { flex: 1; }
+  .member { align-items: center; }
+  .member .name {
+    padding: 4px 12px; background: var(--glow); color: var(--bg);
+    font-family: var(--font-en); font-size: 1.8rem; font-weight: 900; line-height: 1; letter-spacing: -0.03em;
+  }
+  .member:nth-child(2) .name { transform: rotate(-2deg); }
+  .member:nth-child(3) .name { transform: rotate(1.5deg); }
+  .member .name + a { margin-left: auto; }
 
   .releases { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
   .featured { display: grid; grid-template-columns: 160px 1fr; gap: 24px; align-items: center; color: var(--text); }
@@ -141,8 +133,5 @@ const news = (await getCollection("info")).sort((a, b) => b.data.date - a.data.d
   @media (max-width: 720px) {
     .releases { grid-template-columns: 1fr; }
     .featured { grid-template-columns: 112px 1fr; gap: 16px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .aura { animation: none; }
   }
 </style>

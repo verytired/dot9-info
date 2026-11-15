@@ -1,6 +1,6 @@
 ---
 title: About Sandbox
-date: "2019-12-23T18:12:03.284Z"
+date: "2019-12-23T12:00:00.000+09:00"
 description: "About Sandbox(Re-Edit)"
 category: 更新情報
 tags: ["infomation"]

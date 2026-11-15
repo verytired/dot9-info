@@ -1,6 +1,6 @@
 ---
 title: Sandbox DJ Chart 2019 Dec
-date: "2019-12-22T23:46:37.121Z"
+date: "2019-12-22T12:00:00.000+09:00"
 description: 2019年12月のDJチャートです。
 category: DJチャート
 tags: ["dj-chart"]

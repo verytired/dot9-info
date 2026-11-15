@@ -1,9 +1,10 @@
 ---
 title: 【DJ】2020/07/17 Sandbox
-date: "2020-07-17T19:30:00.000Z"
+date: "2020-07-17T12:00:00.000+09:00"
 description: 次回のSandboxのインフォメーションです。
 category: イベント情報
 tags: ["event-info"]
+who: ["dot nine"]
 ---
 
 Next Sandbox

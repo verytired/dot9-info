@@ -1,9 +1,10 @@
 ---
 title: "Dot Podcast Episode #1"
-date: "2020-07-17T22:12:03.284Z"
+date: "2020-07-17T12:00:00.000+09:00"
 description: "新しいPodcastシリーズをはじめました"
 category: 更新情報
 tags: ["infomation"]
+who: [d0d1e]
 ---
 
 新しいPodcastシリーズを始めました。初回はd0d1eによる和モノミックスセットです。

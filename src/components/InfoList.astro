@@ -8,6 +8,7 @@ const { posts } = Astro.props;
         <time datetime={p.data.date.toISOString()}>{p.data.date.toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo" })}</time>
         <span class="cat">{p.data.category}</span>
         <span class="title">{p.data.title}</span>
+        <span class="who">{(p.data.who ?? []).map((w) => <span>{w}</span>)}</span>
       </a>
     </li>
   ))}
@@ -16,7 +17,7 @@ const { posts } = Astro.props;
 <style>
   .info { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   .info a {
-    display: grid; grid-template-columns: 110px 120px 1fr; gap: 16px; align-items: baseline;
+    display: grid; grid-template-columns: 110px 120px 1fr auto; gap: 16px; align-items: baseline;
     padding: 18px 8px; border-bottom: 1px solid var(--line); color: var(--text);
     transition: background 0.2s;
   }
@@ -24,8 +25,14 @@ const { posts } = Astro.props;
   time { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
   .cat { color: var(--orange); font-family: var(--font-ja); font-size: 0.8rem; }
   .title { font-family: var(--font-en), var(--font-ja); font-weight: 600; }
+  .who { display: flex; gap: 6px; justify-content: flex-end; }
+  .who span {
+    padding: 1px 8px; background: var(--glow); color: var(--bg);
+    font-family: var(--font-en); font-size: 0.75rem; font-weight: 800; white-space: nowrap;
+  }
   @media (max-width: 640px) {
     .info a { grid-template-columns: auto 1fr; gap: 4px 12px; }
-    .title { grid-column: 1 / -1; }
+    .title, .who { grid-column: 1 / -1; }
+    .who { justify-content: flex-start; }
   }
 </style>

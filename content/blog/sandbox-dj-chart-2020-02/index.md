@@ -1,6 +1,6 @@
 ---
 title: Sandbox DJ Chart 2020 Feb
-date: "2020-02-27T23:46:37.121Z"
+date: "2020-02-27T12:00:00.000+09:00"
 description: 2020年2月のDJチャートです。
 category: DJチャート
 tags: ["dj-chart"]

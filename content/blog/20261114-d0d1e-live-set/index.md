@@ -3,6 +3,7 @@ title: "d0d1e「Live Set — Own Productions (November 2026)」公開"
 date: "2026-11-14T09:30:00.000+09:00"
 description: "d0d1e が自分の曲だけで組んだ約 60 分のライブセット。"
 category: 更新情報
+who: [d0d1e]
 ---
 
 d0d1e のライブセット「Live Set — Own Productions (November 2026)」を SoundCloud にアップしました。

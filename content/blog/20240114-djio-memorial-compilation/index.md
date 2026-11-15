@@ -3,6 +3,7 @@ title: "LBT & Creation「イッツ･パーティ･タイム! ～djio memorial 
 date: "2024-01-14T12:00:00.000+09:00"
 description: "LBT & Creation のコンピレーション「イッツ･パーティ･タイム! ～djio memorial compilation album～」に、dot nine「Last Boy」が収録されています。"
 category: リリース情報
+who: ["dot nine"]
 ---
 
 LBT & Creation のコンピレーション「イッツ･パーティ･タイム! ～djio memorial compilation album～」に、dot nine「Last Boy」が収録されています。

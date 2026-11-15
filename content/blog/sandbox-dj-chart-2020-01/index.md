@@ -1,6 +1,6 @@
 ---
 title: Sandbox DJ Chart 2020 Jan
-date: "2020-01-22T23:46:37.121Z"
+date: "2020-01-22T12:00:00.000+09:00"
 description: 2020年1月のDJチャートです。
 category: DJチャート
 tags: ["dj-chart"]

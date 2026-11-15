@@ -1,6 +1,6 @@
 ---
 title: Sandbox DJ Chart 2020 May
-date: "2020-05-31T23:46:37.121Z"
+date: "2020-05-31T12:00:00.000+09:00"
 description: 2020年5月のDJチャートです。
 category: DJチャート
 tags: ["dj-chart"]

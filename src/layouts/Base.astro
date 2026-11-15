@@ -17,13 +17,20 @@ const nav = [
     <meta name="description" content={description} />
     <meta property="og:title" content={title ?? "dot nine"} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL("/logo.jpg", Astro.site)} />
+    <meta property="og:image" content={new URL("/logo.png", Astro.site)} />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/favicon.ico" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PJS6WLE7R2"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-PJS6WLE7R2");
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -50,17 +57,19 @@ const nav = [
 
 <style is:global>
   :root {
-    --bg: #070303;
-    --surface: #140b08;
-    --line: #2e1a12;
-    --text: #f3e7d8;
-    --muted: #a8917e;
+    /* kurve* のフライヤーの組み方 × dot nine ロゴの色（赤→橙→淡黄→茶） */
+    --bg: #000;
     --red: #d8301f;
     --orange: #f39a1e;
     --pale: #fde8a6;
     --brown: #8b4b20;
-    --glow: linear-gradient(180deg, var(--red) 0%, var(--orange) 35%, var(--pale) 52%, var(--brown) 100%);
-    --font-en: "Space Grotesk", system-ui, sans-serif;
+    --pink: var(--orange); /* 枠・線・ラベルの色 */
+    --surface: #000;
+    --line: rgb(243 154 30 / 0.45);
+    --text: #f6ead6;
+    --muted: rgb(246 234 214 / 0.65);
+    --glow: linear-gradient(180deg, var(--red) 0%, var(--orange) 38%, var(--pale) 55%, var(--brown) 100%);
+    --font-en: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
     --font-ja: "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
     color-scheme: dark;
   }
@@ -87,12 +96,12 @@ const nav = [
     position: sticky; top: 0; z-index: 10;
     display: flex; justify-content: space-between; align-items: center; gap: 16px;
     padding: 16px 24px;
-    background: rgb(7 3 3 / 0.85);
+    background: rgb(0 0 0 / 0.9);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
   }
   .brand {
-    font-weight: 700; font-size: 1.15rem; letter-spacing: 0.08em; text-transform: lowercase;
+    font-weight: 900; font-size: 1.4rem; letter-spacing: -0.03em; text-transform: lowercase;
     background: var(--glow); -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .site-header nav { display: flex; gap: 24px; }
@@ -100,19 +109,22 @@ const nav = [
     color: var(--muted); font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase;
   }
   .site-header nav a:hover, .site-header nav a[aria-current="page"] { color: var(--text); }
-  .site-header nav a[aria-current="page"] { border-bottom: 2px solid var(--orange); }
+  .site-header nav a { font-weight: 700; }
+  .site-header nav a[aria-current="page"] { background: var(--pink); color: var(--bg); padding: 0 6px; border: 0; }
 
   .page-title {
     margin: 72px 0 40px;
-    font-size: clamp(2.4rem, 7vw, 4.5rem); line-height: 1; letter-spacing: -0.02em;
+    font-size: clamp(3rem, 11vw, 7rem); line-height: 0.9; letter-spacing: -0.045em; font-weight: 900; text-transform: lowercase;
     background: var(--glow); -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   .section { padding-top: 112px; }
   .section-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 40px; }
-  .section-head .num { color: var(--orange); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+  .section-head { border-bottom: 3px solid var(--pink); padding-bottom: 12px; }
+  .section-head .num { color: var(--orange); font-size: 0.85rem; font-weight: 700; font-variant-numeric: tabular-nums; }
   .section-head h2 {
-    margin: 0; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1; letter-spacing: -0.02em;
+    margin: 0; font-size: clamp(2.8rem, 9vw, 5.6rem); line-height: 0.9; letter-spacing: -0.045em; font-weight: 900; text-transform: lowercase;
+    background: var(--glow); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.08em;
   }
   .eyebrow {
     margin: 0 0 8px; color: var(--muted); font-size: 0.75rem; letter-spacing: 0.24em; text-transform: uppercase;

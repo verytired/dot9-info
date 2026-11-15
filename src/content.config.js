@@ -10,6 +10,7 @@ const info = defineCollection({
     date: z.coerce.date(),
     description: z.string().optional(),
     category: z.string(),
+    who: z.array(z.string()).optional(), // 出演・関わったメンバー（dot nine / d0d1e / ryu）
   }),
 });
 

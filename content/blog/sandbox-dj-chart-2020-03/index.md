@@ -1,6 +1,6 @@
 ---
 title: Sandbox DJ Chart 2020 Mar
-date: "2020-03-25T23:46:37.121Z"
+date: "2020-03-25T12:00:00.000+09:00"
 description: 2020年3月のDJチャートです。
 category: DJチャート
 tags: ["dj-chart"]

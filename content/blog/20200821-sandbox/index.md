@@ -1,9 +1,10 @@
 ---
 title: 【DJ】2020/08/21 Sandbox
-date: "2020-08-21T19:30:32.169Z"
+date: "2020-08-21T12:00:00.000+09:00"
 description: 次回のSandboxのインフォメーションです。
 category: イベント情報
 tags: ["event-info"]
+who: ["dot nine"]
 ---
 
 Next Sandbox
