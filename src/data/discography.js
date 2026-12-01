@@ -31,7 +31,7 @@ export const discography = [
     title: "Scat Cut (dot nine Remix)",
     artist: "Yuta Suzuki",
     kind: "Remix",
-    link: { label: "Beatport", href: "https://www.beatport.com/track/scat-cut-dot-nine-remix/13131451" },
+    link: { label: "Beatport", href: "https://www.beatport.com/ja/track/scat-cut/4419974" },
     cover: "/covers/scat-cut.jpg",
   },
   {
