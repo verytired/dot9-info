@@ -1,6 +1,14 @@
 // 新しい順。cover は public/ 配下のパス（無ければ文字だけのカードになる）
 export const discography = [
   {
+    year: 2026,
+    title: "Ambient Collection",
+    artist: "dot nine",
+    kind: "Release",
+    link: { label: "Bandcamp", href: "https://dotnine.bandcamp.com/album/ambient-collection" },
+    cover: "/covers/ambient-collection.jpg",
+  },
+  {
     year: 2024,
     title: "イッツ･パーティ･タイム! ～djio memorial compilation album～",
     artist: "Various Artists",
