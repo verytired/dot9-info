@@ -40,8 +40,14 @@ const news = (await getCollection("info")).sort((a, b) => b.data.date - a.data.d
     </a>
   )}
 
+  <section id="info" class="section">
+    <header class="section-head"><span class="num">01</span><h2>Information</h2></header>
+    <InfoList posts={news} />
+    <p class="all-info"><a href="/info">All information →</a></p>
+  </section>
+
   <section id="about" class="section">
-    <header class="section-head"><span class="num">01</span><h2>About</h2></header>
+    <header class="section-head"><span class="num">02</span><h2>About</h2></header>
     <div class="about">
       <p class="lead">d0d1e と ryu による DJ デュオ。</p>
       <p>
@@ -68,7 +74,7 @@ const news = (await getCollection("info")).sort((a, b) => b.data.date - a.data.d
   </section>
 
   <section id="releases" class="section">
-    <header class="section-head"><span class="num">02</span><h2>Releases</h2></header>
+    <header class="section-head"><span class="num">03</span><h2>Releases</h2></header>
     <div class="releases">
       <a href={featured.link.href} class="featured" target="_blank" rel="noopener">
         {featured.cover
@@ -96,15 +102,10 @@ const news = (await getCollection("info")).sort((a, b) => b.data.date - a.data.d
   </section>
 
   <section id="mixes" class="section">
-    <header class="section-head"><span class="num">03</span><h2>Mixes</h2></header>
+    <header class="section-head"><span class="num">04</span><h2>Mixes</h2></header>
     <MixList mixes={mixes} />
   </section>
 
-  <section id="info" class="section">
-    <header class="section-head"><span class="num">04</span><h2>Information</h2></header>
-    <InfoList posts={news} />
-    <p class="all-info"><a href="/info">All information →</a></p>
-  </section>
 </Base>
 
 <style>
