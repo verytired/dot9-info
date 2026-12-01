@@ -40,7 +40,7 @@ const news = (await getCollection("info")).sort((a, b) => b.data.date - a.data.d
       <ul class="members">
         <li class="member member-dotnine">
           <span class="name">dot nine</span>
-          <a href="https://dotnine.bandcamp.com" class="more">Bandcamp ↗</a>
+          <a href="https://dotnine.bandcamp.com" class="more" target="_blank" rel="noopener">Bandcamp ↗</a>
           <a href="https://soundcloud.com/dot_nine" class="more">SoundCloud ↗</a>
           <a href="https://www.mixcloud.com/dotnine/" class="more">Mixcloud ↗</a>
           <a href="https://x.com/dotnine_jp" class="more">X ↗</a>
@@ -58,7 +58,7 @@ const news = (await getCollection("info")).sort((a, b) => b.data.date - a.data.d
   <section id="releases" class="section">
     <header class="section-head"><span class="num">02</span><h2>Releases</h2></header>
     <div class="releases">
-      <a href={featured.link.href} class="featured">
+      <a href={featured.link.href} class="featured" target="_blank" rel="noopener">
         {featured.cover
           ? <img src={featured.cover} alt={`${featured.title} ジャケット`} width="700" height="700" />
           : <div class="text-sleeve" aria-hidden="true">{featured.kind}</div>}
@@ -72,7 +72,7 @@ const news = (await getCollection("info")).sort((a, b) => b.data.date - a.data.d
       <ul class="release-list">
         {restReleases.map((r) => (
           <li>
-            <a href={r.link.href}>
+            <a href={r.link.href} target="_blank" rel="noopener">
               <span class="year">{r.year}</span>
               <span>{r.artist} — {r.title}</span>
             </a>

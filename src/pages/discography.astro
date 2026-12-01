@@ -9,7 +9,7 @@ import { discography } from "../data/discography.js";
   <ul class="releases">
     {discography.map((r) => (
       <li>
-        <a href={r.link.href} class="release">
+        <a href={r.link.href} class="release" target="_blank" rel="noopener">
           <div class="sleeve-wrap">
             <span class="vinyl" aria-hidden="true"></span>
             {r.cover ? (

@@ -40,7 +40,7 @@ export const discography = [
     artist: "Various Artists",
     kind: "Compilation",
     note: "Love Beer Trax · dot nine「Amor Cervisia」収録",
-    link: { label: "Discogs", href: "https://www.discogs.com/ja/Various-Drinkers-High-10/release/3497519" },
+    link: { label: "Bandcamp", href: "https://lbtweb.bandcamp.com/album/drinkers-high-10" },
     cover: "/covers/drinkers-high-10.jpg",
   },
   {
