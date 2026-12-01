@@ -30,12 +30,12 @@ const news = (await getCollection("info")).sort((a, b) => b.data.date - a.data.d
   </section>
 
   {newRelease && (
-    <a href={newRelease.link.href} class="new-release" target="_blank" rel="noopener">
+    <a href={newRelease.post ?? newRelease.link.href} class="new-release" {...(newRelease.post ? {} : { target: "_blank", rel: "noopener" })}>
       {newRelease.cover && <img src={newRelease.cover} alt={`${newRelease.title} ジャケット`} width="700" height="700" />}
       <div>
         <p class="nr-label">New Release{newRelease.date && <span> · {newRelease.date}</span>}</p>
         <p class="nr-title">{newRelease.artist} — {newRelease.title}</p>
-        <span class="more">{newRelease.link.label} で聴く ↗</span>
+        <span class="more">{newRelease.post ? "詳しく見る →" : `${newRelease.link.label} で聴く ↗`}</span>
       </div>
     </a>
   )}

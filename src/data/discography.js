@@ -7,6 +7,7 @@ export const discography = [
     kind: "Release",
     isNew: true, // true の間はトップに New Release のバナーを出す
     date: "2026.12.04",
+    post: "/20261204-ambient-collection/", // バナーの遷移先（Information の記事）
     link: { label: "Bandcamp", href: "https://dotnine.bandcamp.com/album/ambient-collection" },
     cover: "/covers/ambient-collection.jpg",
   },
