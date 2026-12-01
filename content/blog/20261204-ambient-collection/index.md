@@ -8,7 +8,7 @@ who: ["dot nine"]
 
 dot nine のアンビエント作品集「Ambient Collection」を Bandcamp でリリースしました。
 
-フロアを離れて、塩の平原や潟、潮、蜃気楼、高原を漂う 7 曲です。
+踊るための曲ではなく、パーティのあとや長いドライブで聴いてほしい 7 曲を集めました。
 
 ![dot nine「Ambient Collection」ジャケット](./cover.jpg)
 
