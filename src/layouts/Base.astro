@@ -3,10 +3,10 @@ const { title, description = "d0d1e と ryu による DJ デュオ dot nine の�
 const canonical = new URL(Astro.url.pathname.replace(/([^/])$/, "$1/"), Astro.site);
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const nav = [
+  { href: "/info", label: "Info" },
   { href: "/#about", label: "About" },
   { href: "/discography", label: "Discography" },
   { href: "/#mixes", label: "Mixes" },
-  { href: "/info", label: "Info" },
 ];
 ---
 <!doctype html>
