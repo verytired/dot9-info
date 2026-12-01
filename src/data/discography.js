@@ -1,10 +1,12 @@
-// 新しい順。cover は public/ 配下のパス（無ければ文字だけのカードになる）
+// 新しい順。isNew: true のものはトップの New Release バナーに出る。cover は public/ 配下のパス（無ければ文字だけのカードになる）
 export const discography = [
   {
     year: 2026,
     title: "Ambient Collection",
     artist: "dot nine",
     kind: "Release",
+    isNew: true, // true の間はトップに New Release のバナーを出す
+    date: "2026.12.04",
     link: { label: "Bandcamp", href: "https://dotnine.bandcamp.com/album/ambient-collection" },
     cover: "/covers/ambient-collection.jpg",
   },
